@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER - Digital Gateway Portal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #000000;
+        }
+
+        .header {
+            background: linear-gradient(to bottom, #4682b4, #1e3a5f);
+            color: white;
+            padding: 0;
+            margin: 0;
+        }
+
+        .header-top {
+            background: #000000;
+            padding: 5px 10px;
+            font-size: 11px;
+            text-align: right;
+        }
+
+        .header-top a {
+            color: white;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .header-main {
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .ie-banner {
+            background: #87ceeb;
+            color: #000080;
+            padding: 5px;
+            border: 1px solid #4682b4;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .nav-bar {
+            background: #87ceeb;
+            padding: 8px 0;
+            border-bottom: 2px solid #4682b4;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 0;
+            padding: 0 15px;
+        }
+
+        .nav-links a {
+            color: #000080;
+            text-decoration: underline;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .main-content {
+            background: #f0f8ff;
+            min-height: calc(100vh - 200px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        @keyframes bgShift {
+            0% { background-position: 0 0, 0 0, 0 0, 0 10px, 10px -10px, -10px 0px; }
+            100% { background-position: 50px 50px, -50px -50px, 10px 10px, 10px 20px, 20px 0px, 0px 10px; }
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .portal-section {
+            background: white;
+            border: 2px solid #4682b4;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 500px;
+            box-shadow: 2px 2px 5px #cccccc;
+        }
+
+        .portal-title {
+            color: #000080;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-decoration: underline;
+        }
+
+        .circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: 
+                radial-gradient(circle at 30% 30%, #4682b4, #87ceeb, #b0c4de, #4682b4);
+            border: 3px solid #000080;
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 
+                2px 2px 8px #888888,
+                inset 0 0 15px rgba(70, 130, 180, 0.3);
+            animation: rotate 15s linear infinite, pulse 3s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .circle::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 1px dashed #000080;
+            border-radius: 50%;
+            animation: rotate 8s linear infinite reverse;
+        }
+
+        .circle-content {
+            font-family: 'Arial', sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px #000080;
+            z-index: 1;
+        }
+
+        .entry-bar {
+            background: #e0e0e0;
+            border: 2px outset #c0c0c0;
+            padding: 10px 30px;
+            font-family: 'Arial', sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            color: #000000;
+            min-width: 200px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .entry-bar:hover {
+            background: #f0f0f0;
+        }
+
+        .entry-bar:active {
+            border: 2px inset #c0c0c0;
+            background: #d0d0d0;
+        }
+
+        .welcome-text {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            color: #d4a574;
+            text-shadow: 2px 2px 0px #8b7fb8;
+            letter-spacing: 2px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 2px 2px 0px #8b7fb8, 0 0 5px #d4a574; }
+            100% { text-shadow: 2px 2px 0px #8b7fb8, 0 0 15px #d4a574, 0 0 25px #d4a574; }
+        }
+
+
+
+        .construction {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-family: 'Arial', sans-serif;
+            font-size: 11px;
+            color: #000080;
+            background: #ffff99;
+            padding: 3px 6px;
+            border: 1px solid #000080;
+        }
+
+        @media (max-width: 768px) {
+            .circle {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .circle-content {
+                font-size: 0.8rem;
+            }
+            
+            .welcome-text {
+                font-size: 0.8rem;
+            }
+            
+            .entry-bar {
+                min-width: 250px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <a href="#">All Services</a> |
+            <a href="#">Support</a> |
+            <a href="#">Search</a> |
+            <a href="#">AETHER.net Home</a>
+        </div>
+        <div class="header-main">
+            <div class="logo">AETHER.net</div>
+            <div class="ie-banner">AETHER Browser 2.0 - Experience the future!</div>
+        </div>
+        <nav class="nav-bar">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="experience.html">90s Experience</a>
+                <a href="sounds.html">Sound Board</a>
+                <a href="https://www.spacejam.com/1996/" target="_blank">Space Jam</a>
+                <a href="avatar.html">Avatar Creator</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="portal-section">
+            <div class="portal-title">Welcome to AETHER Digital Gateway</div>
+            <div class="container">
+                <div class="circle">
+                    <div class="circle-content">ENTER</div>
+                </div>
+                
+                        <div class="enter-container">
+            <button class="enter-btn" onclick="window.location.href='experience.html'">
+                [ ENTER ]
+            </button>
+        </div>
+            </div>
+        </div>
+    </main>
+    
+    <div class="construction">
+        [!] Site Under Construction [!]
+    </div></body>
+
+    <script>
+        function handleEnter() {
+            // Add entrance animation
+            document.body.style.transition = 'opacity 0.5s ease';
+            document.body.style.opacity = '0';
+            
+            setTimeout(() => {
+                // Here you can redirect to your main site
+                alert('WELCOME! ENTERING MAIN SITE...');
+                // window.location.href = 'main.html'; // Uncomment to redirect
+                document.body.style.opacity = '1';
+            }, 500);
+        }
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 20%, 40%, 60%, 80% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Add subtle floating animation to circle
+        const circle = document.querySelector('.circle');
+        setInterval(() => {
+            circle.style.transform = `translateY(${Math.sin(Date.now() * 0.001) * 5}px)`;
+        }, 16);
+    </script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER - Sound Board</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #000000;
+        }
+
+        .header {
+            background: linear-gradient(to bottom, #4682b4, #1e3a5f);
+            color: white;
+            padding: 0;
+            margin: 0;
+        }
+
+        .header-top {
+            background: #000000;
+            padding: 5px 10px;
+            font-size: 11px;
+            text-align: right;
+        }
+
+        .header-top a {
+            color: white;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .header-main {
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .ie-banner {
+            background: #87ceeb;
+            color: #000080;
+            padding: 5px;
+            border: 1px solid #4682b4;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .nav-bar {
+            background: #87ceeb;
+            padding: 8px 0;
+            border-bottom: 2px solid #4682b4;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 0;
+            padding: 0 15px;
+        }
+
+        .nav-links a {
+            color: #000080;
+            text-decoration: underline;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .main-content {
+            background: #f0f8ff;
+            padding: 20px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page-title {
+            background: white;
+            border: 2px solid #4682b4;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            box-shadow: 2px 2px 5px #cccccc;
+            text-align: center;
+        }
+
+        .page-title h1 {
+            color: #000080;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+
+        .page-title p {
+            color: #666666;
+            font-size: 14px;
+        }
+
+        .soundboard-container {
+            background: #c0c0c0;
+            border: 2px inset #c0c0c0;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            box-shadow: 3px 3px 8px #808080;
+        }
+
+        .soundboard-title {
+            background: linear-gradient(to right, #000080, #0000ff);
+            color: white;
+            padding: 4px 8px;
+            font-size: 11px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .sound-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .sound-button {
+            width: 120px;
+            height: 120px;
+            background: #e0e0e0;
+            border: 3px outset #c0c0c0;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Arial', sans-serif;
+            font-size: 11px;
+            font-weight: bold;
+            color: #000080;
+            transition: none;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .sound-button:hover {
+            background: #f0f0f0;
+        }
+
+        .sound-button:active {
+            border: 3px inset #c0c0c0;
+            background: #d0d0d0;
+        }
+
+        .sound-button.playing {
+            background: #90ee90;
+            border: 3px inset #c0c0c0;
+        }
+
+        .sound-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .sound-name {
+            text-align: center;
+            word-wrap: break-word;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 10px;
+            background: #e0e0e0;
+            border: 1px inset #c0c0c0;
+        }
+
+        .volume-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #000080;
+        }
+
+        .volume-slider {
+            width: 200px;
+            height: 20px;
+        }
+
+        .construction {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-family: 'Arial', sans-serif;
+            font-size: 11px;
+            color: #000080;
+            background: #ffff99;
+            padding: 3px 6px;
+            border: 1px solid #000080;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: #c0c0c0;
+            min-height: calc(100vh - 120px);
+        }
+
+        .sidebar {
+            width: 220px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-box {
+            background: #e0e0e0;
+            border: 3px inset #c0c0c0;
+            padding: 15px;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar-title {
+            background: linear-gradient(to bottom, #6699cc, #4682b4);
+            color: white;
+            padding: 6px 10px;
+            margin: -15px -15px 15px -15px;
+            font-size: 13px;
+            font-weight: bold;
+            border-bottom: 2px solid #000080;
+            text-align: center;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+
+        .sidebar-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .sidebar-links a {
+            color: #000080;
+            text-decoration: none;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 2px outset #c0c0c0;
+            background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+            display: block;
+            transition: none;
+        }
+
+        .sidebar-links a:hover {
+            background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+            border: 2px inset #c0c0c0;
+        }
+
+        .sidebar-links a.active {
+            background: linear-gradient(to bottom, #5588bb, #4682b4);
+            color: white;
+            border: 2px inset #4682b4;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .main-content-area {
+            flex: 1;
+            min-width: 0;
+            background: #c0c0c0;
+            border: 2px inset #c0c0c0;
+            padding: 15px;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .sound-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .sound-button {
+                width: 100px;
+                height: 100px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <a href="#">All Services</a> |
+            <a href="#">Support</a> |
+            <a href="#">Search</a> |
+            <a href="#">AETHER.net Home</a>
+        </div>
+        <div class="header-main">
+            <div class="logo">AETHER.net</div>
+            <div class="ie-banner">AETHER Browser 2.0 - Experience the future!</div>
+        </div>
+        <nav class="nav-bar">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="experience.html">90s Experience</a>
+                <a href="sounds.html">Sound Board</a>
+                <a href="https://www.spacejam.com/1996/" target="_blank">Space Jam</a>
+                <a href="avatar.html">Avatar Creator</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="content-wrapper">
+        <div class="sidebar">
+            <div class="sidebar-box">
+                <div class="sidebar-title">Navigation</div>
+                <div class="sidebar-links">
+                    <a href="index.html">+ Home Portal</a>
+                    <a href="experience.html">+ Media Player</a>
+                    <a href="sounds.html" class="active">+ Sound Board</a>
+                    <a href="avatar.html">+ Avatar Creator</a>
+                    <a href="https://www.spacejam.com/1996/" target="_blank">+ Space Jam '96</a>
+                </div>
+            </div>
+        </div>
+
+        <main class="main-content main-content-area">
+            <div class="page-title">
+                <h1>AETHER Digital Sound Board</h1>
+                <p>Interactive audio experience with classic 90s sound effects</p>
+            </div>
+
+            <div class="soundboard-container">
+            <div class="soundboard-title">[♪] AETHER Sound Effects Library v1.0</div>
+            
+            <div class="volume-control">
+                <span class="volume-label">Master Volume:</span>
+                <input type="range" min="0" max="100" value="75" class="volume-slider" id="master-volume">
+                <span class="volume-label" id="volume-display">75%</span>
+            </div>
+
+            <div class="sound-grid">
+                <button class="sound-button" onclick="playSound('beep')" data-sound="beep">
+                    <div class="sound-icon">[♫]</div>
+                    <div class="sound-name">System Beep</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('startup')" data-sound="startup">
+                    <div class="sound-icon">[PC]</div>
+                    <div class="sound-name">Windows Startup</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('error')" data-sound="error">
+                    <div class="sound-icon">[X]</div>
+                    <div class="sound-name">Error Sound</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('notification')" data-sound="notification">
+                    <div class="sound-icon">[M]</div>
+                    <div class="sound-name">New Mail</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('click')" data-sound="click">
+                    <div class="sound-icon">[*]</div>
+                    <div class="sound-name">Mouse Click</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('modem')" data-sound="modem">
+                    <div class="sound-icon">[T]</div>
+                    <div class="sound-name">Dial-up Modem</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('cd')" data-sound="cd">
+                    <div class="sound-icon">[O]</div>
+                    <div class="sound-name">CD-ROM Insert</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('recycle')" data-sound="recycle">
+                    <div class="sound-icon">[R]</div>
+                    <div class="sound-name">Recycle Bin</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('tada')" data-sound="tada">
+                    <div class="sound-icon">[!]</div>
+                    <div class="sound-name">Ta-da!</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('chord')" data-sound="chord">
+                    <div class="sound-icon">[♪]</div>
+                    <div class="sound-name">Windows Chord</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('ding')" data-sound="ding">
+                    <div class="sound-icon">[^]</div>
+                    <div class="sound-name">Ding</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('exclamation')" data-sound="exclamation">
+                    <div class="sound-icon">[!]</div>
+                    <div class="sound-name">Exclamation</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('question')" data-sound="question">
+                    <div class="sound-icon">[?]</div>
+                    <div class="sound-name">Question</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('typewriter')" data-sound="typewriter">
+                    <div class="sound-icon">[K]</div>
+                    <div class="sound-name">Typewriter</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('laser')" data-sound="laser">
+                    <div class="sound-icon">[Z]</div>
+                    <div class="sound-name">Laser Zap</div>
+                </button>
+
+                <button class="sound-button" onclick="playSound('robot')" data-sound="robot">
+                    <div class="sound-icon">[R]</div>
+                    <div class="sound-name">Robot Voice</div>
+                </button>
+            </div>
+        </div>
+        </main>
+    </div>
+    </div>
+
+    <div class="construction">
+        [!] Site Under Construction [!]
+    </div>
+
+    <script>
+        let masterVolume = 0.75;
+        let currentlyPlaying = null;
+
+        // Sound library - simulated with different frequency tones
+        const sounds = {
+            beep: { freq: 800, duration: 200, type: 'sine' },
+            startup: { freq: [440, 554, 659], duration: 1000, type: 'sine' },
+            error: { freq: 200, duration: 500, type: 'sawtooth' },
+            notification: { freq: 1000, duration: 300, type: 'sine' },
+            click: { freq: 600, duration: 100, type: 'square' },
+            modem: { freq: [1200, 2400], duration: 2000, type: 'sawtooth' },
+            cd: { freq: 400, duration: 800, type: 'sine' },
+            recycle: { freq: 300, duration: 400, type: 'triangle' },
+            tada: { freq: [523, 659, 784, 1047], duration: 1500, type: 'sine' },
+            chord: { freq: [261, 329, 392], duration: 1200, type: 'sine' },
+            ding: { freq: 1047, duration: 400, type: 'sine' },
+            exclamation: { freq: 500, duration: 600, type: 'square' },
+            question: { freq: [700, 600], duration: 500, type: 'sine' },
+            typewriter: { freq: 150, duration: 100, type: 'square' },
+            laser: { freq: [2000, 100], duration: 300, type: 'sawtooth' },
+            robot: { freq: [300, 250, 200], duration: 800, type: 'square' }
+        };
+
+        // Web Audio API context
+        let audioContext;
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(soundName) {
+            initAudio();
+            
+            // Stop currently playing sound
+            if (currentlyPlaying) {
+                currentlyPlaying.classList.remove('playing');
+            }
+
+            const button = document.querySelector(`[data-sound="${soundName}"]`);
+            button.classList.add('playing');
+            currentlyPlaying = button;
+
+            const sound = sounds[soundName];
+            if (!sound) return;
+
+            if (Array.isArray(sound.freq)) {
+                // Play sequence of frequencies
+                playFrequencySequence(sound.freq, sound.duration, sound.type, button);
+            } else {
+                // Play single frequency
+                playFrequency(sound.freq, sound.duration, sound.type, button);
+            }
+        }
+
+        function playFrequency(frequency, duration, waveType, button) {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+            oscillator.type = waveType;
+
+            gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+            gainNode.gain.linearRampToValueAtTime(masterVolume * 0.3, audioContext.currentTime + 0.01);
+            gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + duration / 1000);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration / 1000);
+
+            setTimeout(() => {
+                if (button) button.classList.remove('playing');
+                if (currentlyPlaying === button) currentlyPlaying = null;
+            }, duration);
+        }
+
+        function playFrequencySequence(frequencies, totalDuration, waveType, button) {
+            const noteDuration = totalDuration / frequencies.length;
+            
+            frequencies.forEach((freq, index) => {
+                setTimeout(() => {
+                    if (index === frequencies.length - 1) {
+                        playFrequency(freq, noteDuration, waveType, button);
+                    } else {
+                        playFrequency(freq, noteDuration, waveType, null);
+                    }
+                }, index * noteDuration);
+            });
+        }
+
+        // Volume control
+        document.getElementById('master-volume').addEventListener('input', function() {
+            masterVolume = this.value / 100;
+            document.getElementById('volume-display').textContent = this.value + '%';
+        });
+
+        // Button click effects
+        document.querySelectorAll('.sound-button').forEach(button => {
+            button.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            button.addEventListener('mouseup', function() {
+                this.style.transform = '';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('AETHER Sound Board loaded successfully.');
+        });
+    </script>
+</body>
+</html>

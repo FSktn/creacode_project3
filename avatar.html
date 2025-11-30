@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER - Avatar Creator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #000000;
+        }
+
+        .header {
+            background: linear-gradient(to bottom, #4682b4, #1e3a5f);
+            color: white;
+            padding: 0;
+            margin: 0;
+        }
+
+        .header-top {
+            background: #000000;
+            padding: 5px 10px;
+            font-size: 11px;
+            text-align: right;
+        }
+
+        .header-top a {
+            color: white;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .header-main {
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .ie-banner {
+            background: #87ceeb;
+            color: #000080;
+            padding: 5px;
+            border: 1px solid #4682b4;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .nav-bar {
+            background: #87ceeb;
+            padding: 8px 0;
+            border-bottom: 2px solid #4682b4;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 0;
+            padding: 0 15px;
+        }
+
+        .nav-links a {
+            color: #000080;
+            text-decoration: underline;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .main-content {
+            background: #f0f8ff;
+            padding: 20px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page-title {
+            background: white;
+            border: 2px solid #4682b4;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 900px;
+            box-shadow: 2px 2px 5px #cccccc;
+            text-align: center;
+        }
+
+        .page-title h1 {
+            color: #000080;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+
+        .page-title p {
+            color: #666666;
+            font-size: 14px;
+        }
+
+        .avatar-container {
+            display: flex;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .avatar-creator {
+            background: #c0c0c0;
+            border: 2px inset #c0c0c0;
+            padding: 20px;
+            box-shadow: 3px 3px 8px #808080;
+            flex: 1;
+        }
+
+        .avatar-preview {
+            background: #c0c0c0;
+            border: 2px inset #c0c0c0;
+            padding: 20px;
+            width: 300px;
+            box-shadow: 3px 3px 8px #808080;
+        }
+
+        .section-title {
+            background: linear-gradient(to right, #000080, #0000ff);
+            color: white;
+            padding: 4px 8px;
+            font-size: 11px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .avatar-display {
+            width: 200px;
+            height: 200px;
+            background: #ffffff;
+            border: 2px inset #808080;
+            margin: 0 auto 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar-canvas {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        .avatar-part {
+            position: absolute;
+        }
+
+        .face {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #000;
+            border-radius: 50%;
+            background: #ffdbac;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .eyes {
+            position: absolute;
+            top: 30%;
+            width: 100%;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .mouth {
+            position: absolute;
+            top: 60%;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .hair {
+            position: absolute;
+            top: 10%;
+            width: 100%;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .customization-panel {
+            margin-bottom: 20px;
+        }
+
+        .panel-group {
+            background: #e0e0e0;
+            border: 1px inset #c0c0c0;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .panel-group h4 {
+            color: #000080;
+            font-size: 12px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .option-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .option-btn {
+            background: #e0e0e0;
+            border: 2px outset #c0c0c0;
+            padding: 4px 8px;
+            font-size: 10px;
+            cursor: pointer;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .option-btn:active {
+            border: 2px inset #c0c0c0;
+        }
+
+        .option-btn.selected {
+            background: #ffff99;
+            border: 2px inset #c0c0c0;
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 3px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .color-btn {
+            width: 20px;
+            height: 20px;
+            border: 2px outset #c0c0c0;
+            cursor: pointer;
+        }
+
+        .color-btn:active {
+            border: 2px inset #c0c0c0;
+        }
+
+        .color-btn.selected {
+            border: 2px inset #808080;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .action-btn {
+            background: #e0e0e0;
+            border: 2px outset #c0c0c0;
+            padding: 8px 15px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .action-btn:active {
+            border: 2px inset #c0c0c0;
+        }
+
+        .save-btn {
+            background: #90ee90;
+        }
+
+        .random-btn {
+            background: #ffb6c1;
+        }
+
+        .reset-btn {
+            background: #ffd700;
+        }
+
+        .avatar-info {
+            background: #ffffcc;
+            border: 1px solid #666666;
+            padding: 10px;
+            font-size: 11px;
+            margin-top: 15px;
+        }
+
+        .avatar-info h4 {
+            color: #000080;
+            margin-bottom: 5px;
+        }
+
+        .construction {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-family: 'Arial', sans-serif;
+            font-size: 11px;
+            color: #000080;
+            background: #ffff99;
+            padding: 3px 6px;
+            border: 1px solid #000080;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .avatar-container {
+                flex-direction: column;
+            }
+            
+            .avatar-preview {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <a href="#">All Services</a> |
+            <a href="#">Support</a> |
+            <a href="#">Search</a> |
+            <a href="#">AETHER.net Home</a>
+        </div>
+        <div class="header-main">
+            <div class="logo">AETHER.net</div>
+            <div class="ie-banner">AETHER Browser 2.0 - Experience the future!</div>
+        </div>
+        <nav class="nav-bar">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="experience.html">90s Experience</a>
+                <a href="sounds.html">Sound Board</a>
+                <a href="https://www.spacejam.com/1996/" target="_blank">Space Jam</a>
+                <a href="avatar.html">Avatar Creator</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="page-title">
+            <h1>AETHER Avatar Creator v1.0</h1>
+            <p>Create your personalized digital character for the information superhighway</p>
+        </div>
+
+        <div class="avatar-container">
+            <div class="avatar-creator">
+                <div class="section-title">[C] Character Customization Panel</div>
+                
+                <div class="customization-panel">
+                    <div class="panel-group">
+                        <h4>Face Shape:</h4>
+                        <div class="option-buttons">
+                            <button class="option-btn selected" onclick="setFaceShape('round')" id="face-round">Round</button>
+                            <button class="option-btn" onclick="setFaceShape('square')" id="face-square">Square</button>
+                            <button class="option-btn" onclick="setFaceShape('oval')" id="face-oval">Oval</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-group">
+                        <h4>Eyes:</h4>
+                        <div class="option-buttons">
+                            <button class="option-btn selected" onclick="setEyes('normal')" id="eyes-normal">o o</button>
+                            <button class="option-btn" onclick="setEyes('wink')" id="eyes-wink">o -</button>
+                            <button class="option-btn" onclick="setEyes('closed')" id="eyes-closed">- -</button>
+                            <button class="option-btn" onclick="setEyes('wide')" id="eyes-wide">O O</button>
+                            <button class="option-btn" onclick="setEyes('dots')" id="eyes-dots">. .</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-group">
+                        <h4>Mouth:</h4>
+                        <div class="option-buttons">
+                            <button class="option-btn selected" onclick="setMouth('smile')" id="mouth-smile">:-)</button>
+                            <button class="option-btn" onclick="setMouth('frown')" id="mouth-frown">:-(</button>
+                            <button class="option-btn" onclick="setMouth('neutral')" id="mouth-neutral">:-|</button>
+                            <button class="option-btn" onclick="setMouth('tongue')" id="mouth-tongue">:-P</button>
+                            <button class="option-btn" onclick="setMouth('surprised')" id="mouth-surprised">:-O</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-group">
+                        <h4>Hair Style:</h4>
+                        <div class="option-buttons">
+                            <button class="option-btn selected" onclick="setHair('short')" id="hair-short">Short</button>
+                            <button class="option-btn" onclick="setHair('long')" id="hair-long">Long</button>
+                            <button class="option-btn" onclick="setHair('curly')" id="hair-curly">Curly</button>
+                            <button class="option-btn" onclick="setHair('spiky')" id="hair-spiky">Spiky</button>
+                            <button class="option-btn" onclick="setHair('bald')" id="hair-bald">Bald</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-group">
+                        <h4>Skin Color:</h4>
+                        <div class="color-picker">
+                            <div class="color-btn selected" style="background: #ffdbac;" onclick="setSkinColor('#ffdbac')" data-color="#ffdbac"></div>
+                            <div class="color-btn" style="background: #f1c27d;" onclick="setSkinColor('#f1c27d')" data-color="#f1c27d"></div>
+                            <div class="color-btn" style="background: #e0ac69;" onclick="setSkinColor('#e0ac69')" data-color="#e0ac69"></div>
+                            <div class="color-btn" style="background: #c68642;" onclick="setSkinColor('#c68642')" data-color="#c68642"></div>
+                            <div class="color-btn" style="background: #8d5524;" onclick="setSkinColor('#8d5524')" data-color="#8d5524"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel-group">
+                        <h4>Hair Color:</h4>
+                        <div class="color-picker">
+                            <div class="color-btn selected" style="background: #8B4513;" onclick="setHairColor('#8B4513')" data-color="#8B4513"></div>
+                            <div class="color-btn" style="background: #FFD700;" onclick="setHairColor('#FFD700')" data-color="#FFD700"></div>
+                            <div class="color-btn" style="background: #000000;" onclick="setHairColor('#000000')" data-color="#000000"></div>
+                            <div class="color-btn" style="background: #FF0000;" onclick="setHairColor('#FF0000')" data-color="#FF0000"></div>
+                            <div class="color-btn" style="background: #808080;" onclick="setHairColor('#808080')" data-color="#808080"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn random-btn" onclick="randomizeAvatar()">Random</button>
+                    <button class="action-btn reset-btn" onclick="resetAvatar()">Reset</button>
+                    <button class="action-btn save-btn" onclick="saveAvatar()">Save Avatar</button>
+                </div>
+            </div>
+
+            <div class="avatar-preview">
+                <div class="section-title">[P] Avatar Preview</div>
+                
+                <div class="avatar-display">
+                    <div class="avatar-canvas">
+                        <div class="face" id="avatar-face">
+                            <div class="hair" id="avatar-hair">^^^</div>
+                            <div class="eyes" id="avatar-eyes">o o</div>
+                            <div class="mouth" id="avatar-mouth">:-)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="avatar-info">
+                    <h4>Avatar Stats:</h4>
+                    <p>Name: <span id="avatar-name">MyAvatar</span><br>
+                    Created: <span id="creation-date">Nov 19, 2025</span><br>
+                    Style: Classic 90s<br>
+                    Format: ASCII Art<br>
+                    Compatibility: All Browsers</p>
+                </div>
+
+                <div class="action-buttons" style="margin-top: 15px;">
+                    <button class="action-btn" onclick="exportAvatar()">Export</button>
+                    <button class="action-btn" onclick="loadAvatar()">Load</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="construction">
+        [!] Site Under Construction [!]
+    </div>
+
+    <script>
+        let avatarData = {
+            face: 'round',
+            eyes: 'normal',
+            mouth: 'smile',
+            hair: 'short',
+            skinColor: '#ffdbac',
+            hairColor: '#8B4513'
+        };
+
+        const eyeTypes = {
+            normal: 'o o',
+            wink: 'o -',
+            closed: '- -',
+            wide: 'O O',
+            dots: '. .'
+        };
+
+        const mouthTypes = {
+            smile: ':-)',
+            frown: ':-(',
+            neutral: ':-|',
+            tongue: ':-P',
+            surprised: ':-O'
+        };
+
+        const hairTypes = {
+            short: '^^^',
+            long: '~~~',
+            curly: '@@@',
+            spiky: '/|\\',
+            bald: ''
+        };
+
+        function setFaceShape(shape) {
+            avatarData.face = shape;
+            updateSelection('face', shape);
+            updateAvatar();
+        }
+
+        function setEyes(type) {
+            avatarData.eyes = type;
+            updateSelection('eyes', type);
+            updateAvatar();
+        }
+
+        function setMouth(type) {
+            avatarData.mouth = type;
+            updateSelection('mouth', type);
+            updateAvatar();
+        }
+
+        function setHair(type) {
+            avatarData.hair = type;
+            updateSelection('hair', type);
+            updateAvatar();
+        }
+
+        function setSkinColor(color) {
+            avatarData.skinColor = color;
+            updateColorSelection('skin', color);
+            updateAvatar();
+        }
+
+        function setHairColor(color) {
+            avatarData.hairColor = color;
+            updateColorSelection('hair', color);
+            updateAvatar();
+        }
+
+        function updateSelection(category, value) {
+            document.querySelectorAll(`[id^="${category}-"]`).forEach(btn => btn.classList.remove('selected'));
+            document.getElementById(`${category}-${value}`).classList.add('selected');
+        }
+
+        function updateColorSelection(category, color) {
+            const selector = category === 'skin' ? '[onclick*="setSkinColor"]' : '[onclick*="setHairColor"]';
+            document.querySelectorAll(selector).forEach(btn => btn.classList.remove('selected'));
+            document.querySelector(`[data-color="${color}"]`).classList.add('selected');
+        }
+
+        function updateAvatar() {
+            const face = document.getElementById('avatar-face');
+            const eyes = document.getElementById('avatar-eyes');
+            const mouth = document.getElementById('avatar-mouth');
+            const hair = document.getElementById('avatar-hair');
+
+            // Update colors
+            face.style.backgroundColor = avatarData.skinColor;
+            hair.style.color = avatarData.hairColor;
+
+            // Update face shape
+            if (avatarData.face === 'square') {
+                face.style.borderRadius = '10%';
+            } else if (avatarData.face === 'oval') {
+                face.style.borderRadius = '50% 50% 50% 50% / 60% 60% 40% 40%';
+            } else {
+                face.style.borderRadius = '50%';
+            }
+
+            // Update features
+            eyes.textContent = eyeTypes[avatarData.eyes];
+            mouth.textContent = mouthTypes[avatarData.mouth];
+            hair.textContent = hairTypes[avatarData.hair];
+        }
+
+        function randomizeAvatar() {
+            const faces = ['round', 'square', 'oval'];
+            const eyesOptions = Object.keys(eyeTypes);
+            const mouthOptions = Object.keys(mouthTypes);
+            const hairOptions = Object.keys(hairTypes);
+            const skinColors = ['#ffdbac', '#f1c27d', '#e0ac69', '#c68642', '#8d5524'];
+            const hairColors = ['#8B4513', '#FFD700', '#000000', '#FF0000', '#808080'];
+
+            setFaceShape(faces[Math.floor(Math.random() * faces.length)]);
+            setEyes(eyesOptions[Math.floor(Math.random() * eyesOptions.length)]);
+            setMouth(mouthOptions[Math.floor(Math.random() * mouthOptions.length)]);
+            setHair(hairOptions[Math.floor(Math.random() * hairOptions.length)]);
+            setSkinColor(skinColors[Math.floor(Math.random() * skinColors.length)]);
+            setHairColor(hairColors[Math.floor(Math.random() * hairColors.length)]);
+        }
+
+        function resetAvatar() {
+            setFaceShape('round');
+            setEyes('normal');
+            setMouth('smile');
+            setHair('short');
+            setSkinColor('#ffdbac');
+            setHairColor('#8B4513');
+        }
+
+        function saveAvatar() {
+            const avatarString = JSON.stringify(avatarData);
+            localStorage.setItem('aetherAvatar', avatarString);
+            alert('Avatar saved to local storage!\\n\\nYour avatar has been saved and can be loaded later.');
+        }
+
+        function loadAvatar() {
+            const saved = localStorage.getItem('aetherAvatar');
+            if (saved) {
+                avatarData = JSON.parse(saved);
+                setFaceShape(avatarData.face);
+                setEyes(avatarData.eyes);
+                setMouth(avatarData.mouth);
+                setHair(avatarData.hair);
+                setSkinColor(avatarData.skinColor);
+                setHairColor(avatarData.hairColor);
+                alert('Avatar loaded successfully!');
+            } else {
+                alert('No saved avatar found.\\n\\nPlease create and save an avatar first.');
+            }
+        }
+
+        function exportAvatar() {
+            const asciiArt = `
+Avatar Export - AETHER v1.0
+============================
+Face: ${avatarData.face}
+Eyes: ${eyeTypes[avatarData.eyes]}
+Mouth: ${mouthTypes[avatarData.mouth]}
+Hair: ${hairTypes[avatarData.hair]}
+Skin: ${avatarData.skinColor}
+Hair Color: ${avatarData.hairColor}
+============================
+ASCII Representation:
+    ${hairTypes[avatarData.hair]}
+  ${eyeTypes[avatarData.eyes]}
+   ${mouthTypes[avatarData.mouth]}
+============================`;
+            
+            alert('Avatar Export:\\n\\n' + asciiArt);
+        }
+
+        // Initialize avatar on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAvatar();
+            document.getElementById('creation-date').textContent = new Date().toLocaleDateString();
+            console.log('AETHER Avatar Creator v1.0 loaded successfully.');
+        });
+
+        // Button click effects
+        document.querySelectorAll('.option-btn, .action-btn, .color-btn').forEach(button => {
+            button.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            button.addEventListener('mouseup', function() {
+                this.style.transform = '';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+    </script>
+</body>
+</html>
